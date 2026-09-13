@@ -31,7 +31,9 @@
 
 ## Backend
 - [x] - Backend
-- [ ] - register and login page 
+- [ ] - register and login page
+- [ ] - google and github login
+- [ ] - forgot password
 - [ ] - api file handling
 
 ## Docs

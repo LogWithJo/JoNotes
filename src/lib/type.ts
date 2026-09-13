@@ -1,12 +1,14 @@
 import type { Languages, SORT } from "./constants";
 
 export interface NoteType {
-	id: number;
-	date: number;
-	title: string;
-	isPin: boolean;
 	category: string;
 	content: string;
+	createdAt: Date;
+	id: number;
+	isPin: boolean;
+	title: string;
+	updatedAt: Date;
+	userId: number;
 }
 
 export type AvailableLang = (typeof Languages)[number];
@@ -25,6 +27,7 @@ export interface NotesStore {
 	notes: NoteType[];
 	categories: string[];
 	searchText: string;
+	setNotes: (notesList: NoteType[]) => void;
 	setSortedBy: (sortedBy: SortTypes) => void;
 	addNewCategory: (category: string[]) => void;
 	updateSearchText: (newVal: string) => void;
@@ -47,6 +50,8 @@ export interface AddNoteDialogData {
 	titleError: string | null;
 	isOpen: boolean;
 	isAddCategoryOpen: boolean;
+	submit: boolean;
+	setSubmit: (toggle: boolean) => void;
 	setIsAddCategoryOpen: (toggle: boolean) => void;
 	toggleIsOpen: (toggle: boolean) => void;
 	setTitleError: (error: string | null) => void;

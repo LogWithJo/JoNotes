@@ -9,6 +9,7 @@ export const useAddNoteDialogStore = create<AddNoteDialogData>()(
 		titleError: null,
 		isOpen: false,
 		isAddCategoryOpen: false,
+		submit: false,
 		setIsAddCategoryOpen: (toggle) => {
 			set({ isAddCategoryOpen: toggle });
 		},
@@ -27,5 +28,8 @@ export const useAddNoteDialogStore = create<AddNoteDialogData>()(
 		setCategory: (category) => {
 			set({ category });
 		},
+		setSubmit: (toggle) => {
+			set({submit: toggle})
+		}
 	})),
 );

@@ -1,82 +1,135 @@
 {
-  "SideBar": {
-    "heading": "الفئات",
-    "all": "الكل",
-    "NotFound": "لا توجد فئات"
-  },
-  "Header": {
-    "search": "ابحث...",
-    "language": "تغيير اللغة",
-    "dark": "غامق",
-    "light": "فاتح",
-    "addNoteDialog": {
-      "toggleButton": "مذكرة جديدة",
-      "title": "إنشاء مذكرة جديدة",
-      "description": "أدخل عنوان المذكرة واختر فئة، ثم اضغط على زر الإنشاء.",
-      "titleInput": {
-        "title": "العنوان",
-        "required": "هذا الحقل مطلوب",
-        "placeholder": "مذكرتي الأولى"
-      },
-      "categoryInput": {
-        "title": "الفئة",
-        "placeholder": "شخصي، عمل...",
-        "button": "إضافة فئة جديدة"
-      },
-      "submitButton": "إنشاء"
-    }
-  },
-  "NotesGrid": {
-    "Header": {
-      "notes": "المذكرات",
-      "resultsFor": "نتائج البحث عن",
-      "description": "جميع مذكراتك مرتبة ومنظمة لتسهيل الوصول إليها."
-    },
-    "NotFound": "لا توجد مذكرات",
-    "NoteCard": {
-      "NoContent": "لا يوجد محتوى بعد.",
-      "dropDown": {
-        "delete": "حذف",
-        "pin": "تثبيت",
-        "unPin": "إلغاء التثبيت"
-      },
-      "time": {
-        "today": "اليوم",
-        "yesterday": "أمس",
-        "days": "أيام"
-      }
-    }
-  },
-  "NotePage": {
-    "draft": "مسودة",
-    "saving": "جارٍ الحفظ...",
-    "saved": "تم الحفظ",
-    "save": "حفظ",
-    "noteEditor": "محرر الملاحظات",
-    "words": "عدد الكلمات",
-    "characters": "عدد الأحرف",
-    "untitled": "مذكرة بدون عنوان",
-    "placeholder": "ابدأ بكتابة أفكارك أو ملاحظاتك هنا...",
-    "pleaseWait": "يرجى الانتظار"
-  },
-  "Tooltips": {
-    "language": "تغيير اللغة",
-    "newNote": "اضافة ملاحظة جديدة",
-    "sideBar": "اغلاق-فتح الشريط الجانبي",
-    "search": "بحث",
-    "theme": "تغيير الثيم",
-    "saveNote": "حفظ المذكرة"
-  },
-  "Sort": {
-    "sort": "ترتيب حسب",
-    "Time": "ترتيب زمني",
-    "Content": "ترتيب محتوى",
-    "Length": "ترتيب طول",
-    "az": "A => Z",
-    "za": "Z => A",
-    "newest": "الأحدث",
-    "oldest": "الأقدم",
-    "maxLength": "أطول",
-    "minLength": "الأقصر"
-  }
+	"SideBar": {
+		"heading": "الفئات",
+		"all": "الكل",
+		"NotFound": "لا توجد فئات"
+	},
+	"Header": {
+		"search": "ابحث...",
+		"language": "تغيير اللغة",
+		"dark": "غامق",
+		"light": "فاتح",
+		"addNoteDialog": {
+			"toggleButton": "مذكرة جديدة",
+			"title": "إنشاء مذكرة جديدة",
+			"description": "أدخل عنوان المذكرة واختر فئة، ثم اضغط على زر الإنشاء.",
+			"titleInput": {
+				"title": "العنوان",
+				"required": "هذا الحقل مطلوب",
+				"placeholder": "مذكرتي الأولى"
+			},
+			"categoryInput": {
+				"title": "الفئة",
+				"placeholder": "شخصي، عمل...",
+				"button": "إضافة فئة جديدة"
+			},
+			"submitButton": "إنشاء"
+		}
+	},
+	"NotesGrid": {
+		"Header": {
+			"notes": "المذكرات",
+			"resultsFor": "نتائج البحث عن",
+			"description": "جميع مذكراتك مرتبة ومنظمة لتسهيل الوصول إليها."
+		},
+		"NotFound": "لا توجد مذكرات",
+		"NoteCard": {
+			"NoContent": "لا يوجد محتوى بعد.",
+			"dropDown": {
+				"delete": "حذف",
+				"pin": "تثبيت",
+				"unPin": "إلغاء التثبيت"
+			},
+			"time": {
+				"today": "اليوم",
+				"yesterday": "أمس",
+				"days": "أيام"
+			}
+		}
+	},
+	"NotePage": {
+		"draft": "مسودة",
+		"saving": "جارٍ الحفظ...",
+		"saved": "تم الحفظ",
+		"save": "حفظ",
+		"noteEditor": "محرر الملاحظات",
+		"words": "عدد الكلمات",
+		"characters": "عدد الأحرف",
+		"untitled": "مذكرة بدون عنوان",
+		"placeholder": "ابدأ بكتابة أفكارك أو ملاحظاتك هنا...",
+		"pleaseWait": "يرجى الانتظار"
+	},
+	"Tooltips": {
+		"language": "تغيير اللغة",
+		"newNote": "اضافة ملاحظة جديدة",
+		"sideBar": "اغلاق-فتح الشريط الجانبي",
+		"search": "بحث",
+		"theme": "تغيير الثيم",
+		"saveNote": "حفظ المذكرة"
+	},
+	"Auth": {
+		"loginTab": "تسجيل الدخول",
+		"registerTab": "إنشاء حساب",
+		"welcome": "مرحباً",
+		"title": "سجل الدخول إلى مساحة العمل الخاصة بك",
+		"or": "أو",
+		"google": "Google",
+		"github": "GitHub",
+		"emailLabel": "البريد الإلكتروني",
+		"emailPlaceholder": "you@example.com",
+		"passwordLabel": "كلمة المرور",
+		"passwordPlaceholder": "••••••••",
+		"rememberMe": "تذكرني",
+		"forgotPassword": "هل نسيت كلمة المرور؟",
+		"signIn": "تسجيل الدخول",
+		"newHere": "جديد هنا؟",
+		"createAccount": "إنشاء حساب",
+		"registerTitle": "أنشئ حسابك",
+		"fullNameLabel": "الاسم الكامل",
+		"fullNamePlaceholder": "ألكس مورغان",
+		"workEmailLabel": "البريد الإلكتروني للعمل",
+		"workEmailPlaceholder": "alex@company.com",
+		"registerPasswordPlaceholder": "أنشئ كلمة مرور قوية",
+		"teamNote": "يتضمن مساحة عمل للفريق وموجزات الذكاء الاصطناعي",
+		"alreadyHaveAccount": "هل لديك حساب بالفعل؟",
+		"brand": {
+			"name": "JoNotes",
+			"tagline": "مساحة ذكية للأفكار",
+			"welcomeBack": "مرحباً بعودتك",
+			"headline": "التقط الأفكار، نظم حياتك، وابدأ بشكل أسرع.",
+			"description": "مكان هادئ للحفاظ على ملاحظاتك ومهامك وأفكارك في مساحة واحدة أنيقة.",
+			"feature1": "بحث سريع عبر الملاحظات والوسوم",
+			"feature2": "تجربة كتابة نظيفة مع وضع التركيز",
+			"feature3": "مشاركة الأفكار مع فريقك في ثوانٍ",
+			"dailyFocus": "التركيز اليومي",
+			"liveSync": "المزامنة المباشرة مفعلة"
+		}
+	},
+	"Sort": {
+		"sort": "ترتيب حسب",
+		"Time": "ترتيب زمني",
+		"Content": "ترتيب محتوى",
+		"Length": "ترتيب طول",
+		"az": "A => Z",
+		"za": "Z => A",
+		"newest": "الأحدث",
+		"oldest": "الأقدم",
+		"maxLength": "أطول",
+		"minLength": "الأقصر"
+	},
+	"validation": {
+		"both": "البريد الالكتروني او كلمة المرور غير صحيحة او مضللة",
+		"email": {
+			"required": "البريد الإلكتروني مطلوب",
+			"invalid": "صيغة البريد الإلكتروني غير صحيحة"
+		},
+		"password": {
+			"required": "كلمة المرور مطلوبة",
+			"tooShort": "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل",
+			"noUppercase": "يجب أن تحتوي كلمة المرور على حرف كبير واحد على الأقل",
+			"noLowercase": "يجب أن تحتوي كلمة المرور على حرف صغير واحد على الأقل",
+			"noNumber": "يجب أن تحتوي كلمة المرور على رقم واحد على الأقل",
+			"noSpecialChar": "يجب أن تحتوي كلمة المرور على رمز خاص واحد على الأقل"
+		}
+	}
 }

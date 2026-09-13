@@ -6,7 +6,7 @@
 3. notes (new note) => /notes
 
 ## Get
-4. notes + sorts  => /notes
+4. notes + sorts  => /notes?sort
 5. note => /notes/:id
 
 ## Patch
@@ -22,4 +22,3 @@
 
 1. Email input field
 2. Password input field
-3. continue with google or github

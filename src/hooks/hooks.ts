@@ -1,28 +1,28 @@
 import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 import i18n from "@/i18n";
 import { Languages, MOBILE_BREAKPOINT } from "@/lib/constants";
-import type { AvailableLang, NoteType } from "@/lib/type";
+import type { AvailableLang } from "@/lib/type";
 import { useNotesStore } from "@/stores/notes.store";
-import { useParams } from 'react-router-dom';
 
-export function useHandleDeleteNote(id: number) {
-	const {
-		notes,
-		deleteNote,
-		toggleIsDeleteNotePortalOpen,
-		setLastDeletedNote,
-	} = useNotesStore();
-	const deletedNote: NoteType | undefined = notes.find(
-		(note) => note.id === id,
-	);
+// export function useHandleDeleteNote(id: number) {
+// 	const {
+// 		notes,
+// 		deleteNote,
+// 		toggleIsDeleteNotePortalOpen,
+// 		setLastDeletedNote,
+// 	} = useNotesStore();
+// 	const deletedNote: NoteType | undefined = notes.find(
+// 		(note) => note.id === id,
+// 	);
 
-	function hadnleDelete() {
-		deleteNote(id);
-		toggleIsDeleteNotePortalOpen(true);
-		setLastDeletedNote(deletedNote || null);
-	}
-	return hadnleDelete;
-}
+// 	function hadnleDelete() {
+// 		deleteNote(id);
+// 		toggleIsDeleteNotePortalOpen(true);
+// 		setLastDeletedNote(deletedNote || null);
+// 	}
+// 	return hadnleDelete;
+// }
 
 export function useLang() {
 	const { category = "all" } = useParams();

@@ -1,82 +1,135 @@
 {
-  "SideBar": {
-    "heading": "Categories",
-    "all": "all",
-    "NotFound": "No categories"
-  },
-  "Header": {
-    "search": "Search",
-    "language": "change Lnaguage",
-    "dark": "dark",
-    "light": "light",
-    "addNoteDialog": {
-      "toggleButton": "Add new note",
-      "title": "New note",
-      "description": "Fill title and category, then submit.",
-      "titleInput": {
-        "title": "title",
-        "required": "This is required",
-        "placeholder": "My first note"
-      },
-      "categoryInput": {
-        "title": "category",
-        "placeholder": "Work | Personal",
-        "button": "Add Category"
-      },
-      "submitButton": "Create"
-    }
-  },
-  "NotesGrid": {
-    "Header": {
-      "notes": "notes",
-      "resultsFor": "resultsFor",
-      "description": "Recent notes, sorted into a clean workspace."
-    },
-    "NotFound": "No notes found",
-    "NoteCard": {
-      "NoContent": "No content yet.",
-      "dropDown": {
-        "delete": "delete",
-        "pin": "pin",
-        "unPin": "unPin"
-      },
-      "time": {
-        "today": "today",
-        "yesterday": "yesterday",
-        "days": "days"
-      }
-    }
-  },
-  "NotePage": {
-    "draft": "draft",
-    "saving": "saving",
-    "saved": "saved",
-    "save": "save",
-    "noteEditor": "noteEditor",
-    "words": "Words length",
-    "untitled": "unTitled Note",
-    "characters": "Characters length",
-    "placeholder": "Start writing",
-    "pleaseWait": "Please wait"
-  },
-  "Tooltips": {
-    "language": "change language",
-    "newNote": "Add new Note",
-    "sideBar": "toggle SideBar",
-    "search": "Search",
-    "theme": "Toggle Theme",
-    "saveNote": "Save Note"
-  },
-  "Sort": {
-    "sort": "Sort by",
-    "Time": "Time-Based",
-    "Content": "Content-Based",
-    "Length": "Length-Based",
-    "az": "A => Z",
-    "za": "Z => A",
-    "newest": "Newest",
-    "oldest": "Oldest",
-    "maxLength": "Max Length",
-    "minLength": "Min Length"
-  }
+	"SideBar": {
+		"heading": "Categories",
+		"all": "all",
+		"NotFound": "No categories"
+	},
+	"Header": {
+		"search": "Search",
+		"language": "change Lnaguage",
+		"dark": "dark",
+		"light": "light",
+		"addNoteDialog": {
+			"toggleButton": "Add new note",
+			"title": "New note",
+			"description": "Fill title and category, then submit.",
+			"titleInput": {
+				"title": "title",
+				"required": "This is required",
+				"placeholder": "My first note"
+			},
+			"categoryInput": {
+				"title": "category",
+				"placeholder": "Work | Personal",
+				"button": "Add Category"
+			},
+			"submitButton": "Create"
+		}
+	},
+	"NotesGrid": {
+		"Header": {
+			"notes": "notes",
+			"resultsFor": "resultsFor",
+			"description": "Recent notes, sorted into a clean workspace."
+		},
+		"NotFound": "No notes found",
+		"NoteCard": {
+			"NoContent": "No content yet.",
+			"dropDown": {
+				"delete": "delete",
+				"pin": "pin",
+				"unPin": "unPin"
+			},
+			"time": {
+				"today": "today",
+				"yesterday": "yesterday",
+				"days": "days"
+			}
+		}
+	},
+	"NotePage": {
+		"draft": "draft",
+		"saving": "saving",
+		"saved": "saved",
+		"save": "save",
+		"noteEditor": "noteEditor",
+		"words": "Words length",
+		"untitled": "unTitled Note",
+		"characters": "Characters length",
+		"placeholder": "Start writing",
+		"pleaseWait": "Please wait"
+	},
+	"Tooltips": {
+		"language": "change language",
+		"newNote": "Add new Note",
+		"sideBar": "toggle SideBar",
+		"search": "Search",
+		"theme": "Toggle Theme",
+		"saveNote": "Save Note"
+	},
+	"Auth": {
+		"loginTab": "Login",
+		"registerTab": "Register",
+		"welcome": "Welcome",
+		"title": "Sign in to your workspace",
+		"or": "or",
+		"google": "Google",
+		"github": "GitHub",
+		"emailLabel": "Email",
+		"emailPlaceholder": "you@example.com",
+		"passwordLabel": "Password",
+		"passwordPlaceholder": "••••••••",
+		"rememberMe": "Remember me",
+		"forgotPassword": "Forgot password?",
+		"signIn": "Sign in",
+		"newHere": "New here?",
+		"createAccount": "Create an account",
+		"registerTitle": "Create your account",
+		"fullNameLabel": "Full name",
+		"fullNamePlaceholder": "Alex Morgan",
+		"workEmailLabel": "Work email",
+		"workEmailPlaceholder": "alex@company.com",
+		"registerPasswordPlaceholder": "Create a strong password",
+		"teamNote": "Includes team workspace and AI summaries",
+		"alreadyHaveAccount": "Already have an account?",
+		"brand": {
+			"name": "JoNotes",
+			"tagline": "Smart workspace for ideas",
+			"welcomeBack": "Welcome back",
+			"headline": "Capture ideas, organize life, and move faster.",
+			"description": "A calm place to keep your notes, tasks, and thoughts in one beautiful workspace.",
+			"feature1": "Fast search across notes and tags",
+			"feature2": "Clean writing experience with focus mode",
+			"feature3": "Share ideas with your team in seconds",
+			"dailyFocus": "Daily focus",
+			"liveSync": "Live sync enabled"
+		}
+	},
+	"Sort": {
+		"sort": "Sort by",
+		"Time": "Time-Based",
+		"Content": "Content-Based",
+		"Length": "Length-Based",
+		"az": "A => Z",
+		"za": "Z => A",
+		"newest": "Newest",
+		"oldest": "Oldest",
+		"maxLength": "Max Length",
+		"minLength": "Min Length"
+	},
+	"validation": {
+		"both": "Email or Password is malformed",
+		"email": {
+			"required": "Email is required",
+			"invalid": "Email format is invalid"
+		},
+		"password": {
+			"required": "Password is required",
+			"tooShort": "Password must be at least 8 characters",
+			"noUppercase": "Password must contain at least one uppercase letter",
+			"noLowercase": "Password must contain at least one lowercase letter",
+			"noNumber": "Password must contain at least one number",
+			"noSpecialChar": "Password must contain at least one special character"
+		}
+	}
 }

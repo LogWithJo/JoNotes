@@ -12,7 +12,7 @@ import { useLang } from "@/hooks/hooks";
 import { Commands } from "@/lib/constants";
 import { getCommands, getHotKey } from "@/lib/utils";
 
-function LangToggle() {
+function LangToggle({ useText = true }: { useText?: boolean }) {
 	const { t } = useTranslation();
 	const { toggleLang } = useLang();
 	useHotkeys(getHotKey(Commands.LANGAUGE_COMMAND), (e) => {
@@ -25,7 +25,9 @@ function LangToggle() {
 				<TooltipTrigger>
 					<Button onClick={toggleLang}>
 						<Languages />
-						<span className="hidden md:block">{t("Header.language")}</span>
+						<span className="hidden md:block">
+							{useText && t("Header.language")}
+						</span>
 					</Button>
 				</TooltipTrigger>
 				<TooltipContent>

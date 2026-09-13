@@ -1,5 +1,5 @@
 import { FileTextIcon, SearchXIcon } from "lucide-react";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -20,7 +20,8 @@ import { useLang } from "@/hooks/hooks";
 import { useFilterNotes } from "@/hooks/useFilterNotes.hook";
 import i18n from "@/i18n";
 import { Languages, SORT } from "@/lib/constants";
-import type { AvailableLang } from "@/lib/type";
+import type { AvailableLang, NoteType } from "@/lib/type";
+import { useAuthStore } from "@/stores/auth.store";
 import { useNotesStore } from "@/stores/notes.store";
 import NoteCard from "./NoteCard";
 
@@ -100,12 +101,40 @@ export function NoNotesFound() {
 }
 
 export function NotesGrid() {
-	const { notes } = useFilterNotes();
+	const [notes, setNotes] = useState<NoteType[]>([]);
+	const { token } = useAuthStore();
+
+	useEffect(() => {
+		const run = async () => {
+			const req = await fetch(
+				"https://jonotes-production.up.railway.app/notes",
+				{
+					method: "GET",
+					headers: {
+						Authorization: `Bearer ${token}`,
+					},
+				},
+			);
+
+			const res = await req.json();
+
+			if (!req.ok) return;
+
+			console.log(token);
+			console.log(res);
+			setNotes(res);
+		};
+
+		run();
+	}, [token]);
+
 	return (
 		<div className="grid grid-cols-2 p-4 gap-4 lg:grid-cols-3 xl:gap-5">
-			{notes.map((note) => (
-				<NoteCard key={note.id} note={note} />
-			))}
+			{notes
+				.sort((a, b) => Number(b.isPin) - Number(a.isPin))
+				.map((note) => (
+					<NoteCard key={note.id} note={note} />
+				))}
 		</div>
 	);
 }

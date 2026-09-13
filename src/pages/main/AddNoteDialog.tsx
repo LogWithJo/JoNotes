@@ -1,6 +1,8 @@
 import { ArrowLeft, PlusIcon } from "lucide-react";
+import { useEffect } from "react";
 import { useHotkeys } from "react-hotkeys-hook";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
@@ -27,10 +29,10 @@ import {
 } from "@/components/ui/tooltip";
 import { useLang } from "@/hooks/hooks";
 import { useAddCategoryFieldData } from "@/hooks/useAddCategoryFieldData.hook";
-import { useAddNoteDialogOnSubmit } from "@/hooks/useAddNoteDialogOnSumbit.hook";
 import { Commands, Languages } from "@/lib/constants";
 import { getCommands, getHotKey } from "@/lib/utils";
 import { useAddNoteDialogStore } from "@/stores/addNoteDialog.store";
+import { useAuthStore } from "@/stores/auth.store";
 import { CategorySelect } from "./CategorySelect";
 
 export default function AddNoteDialog() {
@@ -56,20 +58,58 @@ export default function AddNoteDialog() {
 
 function AddDialog() {
 	const { t } = useTranslation();
+	const { token } = useAuthStore();
 	function trans(direction: string) {
 		const text = t(`Header.addNoteDialog.${direction}`);
 		return text;
 	}
+	const navigate = useNavigate();
 	const {
+		title,
+		category,
+		setTitle,
 		titleError,
 		isOpen,
-		title,
-		setTitle,
-		toggleIsOpen,
 		isAddCategoryOpen,
+		toggleIsOpen,
+		submit,
+		setCategory,
+		setTitleError,
+		setSubmit,
 	} = useAddNoteDialogStore();
-	const { handleSubmit } = useAddNoteDialogOnSubmit();
+
 	const { lang } = useLang();
+
+	// biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
+	useEffect(() => {
+		if (!submit) return;
+
+		const run = async () => {
+			const req = await fetch(
+				"https://jonotes-production.up.railway.app/notes",
+				{
+					method: "POST",
+					headers: {
+						"Content-Type": "application/json",
+						Authorization: `Bearer ${token}`,
+					},
+					body: JSON.stringify({ title: title, category: category }),
+				},
+			);
+
+			const res = await req.json();
+
+			console.log(res);
+
+			setSubmit(false);
+			setTitle("");
+			setCategory("");
+			toggleIsOpen(false);
+			setTitleError(null);
+			// navigate(`/note/${res.id}`);
+		};
+		run();
+	}, [submit]);
 
 	useHotkeys(getHotKey(Commands.NEWNOTE_COMMAND), (e) => {
 		e.preventDefault();
@@ -94,7 +134,13 @@ function AddDialog() {
 				<DialogDescription className="sr-only">
 					{trans("description")}
 				</DialogDescription>
-				<form onSubmit={handleSubmit}>
+				<form
+					onSubmit={(e) => {
+						e.preventDefault();
+						// handleSubmit(e);
+						setSubmit(true);
+					}}
+				>
 					<FieldSet>
 						<FieldLegend>{trans("title")}</FieldLegend>
 						<FieldDescription

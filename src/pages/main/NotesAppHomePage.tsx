@@ -1,5 +1,6 @@
 import { Separator } from "@base-ui/react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import NotifactionPortal from "@/components/NotifactionPortal";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import {
@@ -11,6 +12,7 @@ import {
 import { useFilterNotes } from "@/hooks/useFilterNotes.hook";
 import { Commands } from "@/lib/constants";
 import { getCommands } from "@/lib/utils";
+import { useAuthStore } from "@/stores/auth.store";
 import AddNoteDialog from "./AddNoteDialog";
 import LangToggle from "./LangToggle";
 import NotesSection, {
@@ -23,7 +25,15 @@ import SearchBar from "./SearchBar";
 import ThemeToggle from "./ThemeToggle";
 
 export default function NotesHomePage() {
+	const { token } = useAuthStore();
 	const { notes } = useFilterNotes();
+	const navigate = useNavigate();
+
+	if (!token) {
+		navigate("/login");
+		return;
+	}
+
 	return (
 		<main>
 			<NotesHeader>

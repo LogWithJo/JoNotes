@@ -5,6 +5,7 @@ import {
 	Pin,
 	Trash2Icon,
 } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
@@ -21,17 +22,64 @@ import {
 	DropdownMenuItem,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useHandleDeleteNote, useLang } from "@/hooks/hooks";
+import { useLang } from "@/hooks/hooks";
 import { Languages } from "@/lib/constants";
 import type { NoteType } from "@/lib/type";
-import { useNotesStore } from "@/stores/notes.store";
+import { useAuthStore } from "@/stores/auth.store";
 
 export default function NoteCard({ note }: { note: NoteType }) {
 	const { t } = useTranslation();
 	const { lang } = useLang();
-	const { togglePin } = useNotesStore();
 	const hasContent = note.content.trim().length > 0;
-	const handleDelete = useHandleDeleteNote(note.id);
+	// const handleDelete = useHandleDeleteNote(note.id);
+	// toggleIsDeleteNotePortalOpen(true);
+	const [deleteNote, setDeleteNote] = useState(false);
+	const [togglePin, setTogglePin] = useState(false);
+	const { token } = useAuthStore();
+
+	useEffect(() => {
+		if (!deleteNote) return;
+		const run = async () => {
+			const req = await fetch(
+				`https://jonotes-production.up.railway.app/notes/${note.id}`,
+				{
+					method: "DELETE",
+					headers: {
+						"Content-Type": "application/json",
+						Authorization: `Bearer ${token}`,
+					},
+				},
+			);
+
+			const res = await req.json();
+
+			console.log(res);
+			setDeleteNote(false);
+		};
+		run();
+	}, [token, note.id, deleteNote]);
+
+	useEffect(() => {
+		if (!togglePin) return;
+		const run = async () => {
+			const req = await fetch(
+				`https://jonotes-production.up.railway.app/notes/${note.id}/pin`,
+				{
+					method: "PATCH",
+					headers: {
+						"Content-Type": "application/json",
+						Authorization: `Bearer ${token}`,
+					},
+				},
+			);
+
+			const res = await req.json();
+
+			console.log(res);
+			setTogglePin(false);
+		};
+		run();
+	}, [token, note.id, togglePin]);
 
 	function formatDaysAgo(date: number) {
 		const now = new Date();
@@ -77,7 +125,9 @@ export default function NoteCard({ note }: { note: NoteType }) {
 						<DropdownMenuContent align="end" className="w-36">
 							<DropdownMenuItem
 								dir={lang === Languages[0] ? "rtl" : "ltr"}
-								onClick={handleDelete}
+								onClick={() => {
+									setDeleteNote(true);
+								}}
 								variant="destructive"
 								className="cursor-pointer"
 							>
@@ -87,7 +137,7 @@ export default function NoteCard({ note }: { note: NoteType }) {
 							<DropdownMenuItem
 								dir={lang === Languages[0] ? "rtl" : "ltr"}
 								onClick={() => {
-									togglePin(note.id);
+									setTogglePin(true);
 								}}
 								className="cursor-pointer"
 							>
@@ -106,10 +156,7 @@ export default function NoteCard({ note }: { note: NoteType }) {
 				</div>
 			</CardHeader>
 
-			<Link
-				to={`/note/${note.id}`}
-				className="flex flex-1 flex-col"
-			>
+			<Link to={`/note/${note.id}`} className="flex flex-1 flex-col">
 				<CardContent className="flex-1 px-5 pb-5">
 					<p className="line-clamp-4 min-h-20 text-sm leading-6 text-muted-foreground">
 						{hasContent ? note.content : trans("NoContent")}
@@ -121,7 +168,7 @@ export default function NoteCard({ note }: { note: NoteType }) {
 				<div className="flex w-full items-center justify-between gap-3">
 					<span className="inline-flex items-center gap-1.5">
 						<ClockIcon className="size-3.5" />
-						{formatDaysAgo(note.date)}
+						{formatDaysAgo(Number(note.createdAt))}
 					</span>
 					<span className="h-1.5 w-1.5 rounded-full bg-primary/60 transition-transform group-hover:scale-125" />
 				</div>

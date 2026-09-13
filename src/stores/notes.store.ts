@@ -95,6 +95,9 @@ export const useNotesStore = create<NotesStore>()(
 						return { notes: newNotes };
 					});
 				},
+				setNotes: (notesLists) => {
+					set({notes: notesLists})
+				}
 			}),
 			{ name: "notes-storage" },
 		),

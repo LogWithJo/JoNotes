@@ -15,7 +15,7 @@ export const useAuthStore = create<AUTH_TYPE>()(
                     set({token: newToken})
                 }
             }),
-			{ name: "notes-storage" },
+			{ name: "auth-token" },
 		),
 	),
 );

@@ -1,16 +1,19 @@
+import { useSelector } from "react-redux";
 import { Navigate, Route, Routes } from "react-router-dom";
 import Layout from "./Layout";
 import LoginPage from "./pages/Login/LoginPage";
 import NotesHomePage from "./pages/main/NotesAppHomePage";
 import NoteEditorPage from "./pages/Note/NotePage";
-import { useAuthStore } from "./stores/auth.store";
+import type { RootState } from "./stores/store";
 
 export function App() {
-	const { token } = useAuthStore();
+	const { isAuthenticated } = useSelector(
+		(state: RootState) => state.authorization,
+	);
 
 	return (
 		<Routes>
-			{!token ? (
+			{!isAuthenticated ? (
 				<Route index element={<Navigate to={"/login"} replace />} />
 			) : (
 				<Route index element={<Navigate to={"/notes/all"} replace />} />

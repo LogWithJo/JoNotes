@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import LoadingOverlay from "@/components/ui/loading-overlay";
-import { useAuthStore } from "@/stores/auth.store";
-import { State, useLoginStore } from "@/stores/Login.store";
+import { setError, setState } from "@/stores/notePage.slice";
+import type { RootState } from "@/stores/store";
 import AccountFields from "./AccouuntFields";
 import Divider from "./Divider";
 import ErorrMsg from "./ErrorMsg";
@@ -37,8 +38,10 @@ export function LoginForm() {
 }
 
 function SignInButton() {
-	const { email, password, setError, state, setState } =
-		useLoginStore();
+	const { email, password, state } = useSelector(
+		(state: RootState) => state.notes,
+	);
+	const dispatch = useDispatch();
 	const { setToken } = useAuthStore();
 	const [clicked, setClicked] = useState(false);
 	const [loading, setLoading] = useState(false);
@@ -72,7 +75,7 @@ function SignInButton() {
 			fetchType === State.register &&
 			(request.status === 409 || request.ok)
 		) {
-			setState(State.login);
+			dispatch(setState(State.login));
 			return;
 		}
 
@@ -100,7 +103,6 @@ function SignInButton() {
 				fetchUser(email, password, State.login);
 			}
 			setClicked(false);
-			
 		};
 
 		run();

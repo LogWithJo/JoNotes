@@ -2,7 +2,7 @@ import { ArrowLeft, PlusIcon } from "lucide-react";
 import { useEffect } from "react";
 import { useHotkeys } from "react-hotkeys-hook";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
@@ -32,7 +32,7 @@ import { useAddCategoryFieldData } from "@/hooks/useAddCategoryFieldData.hook";
 import { Commands, Languages } from "@/lib/constants";
 import { getCommands, getHotKey } from "@/lib/utils";
 import { useAddNoteDialogStore } from "@/stores/addNoteDialog.store";
-import { useAuthStore } from "@/stores/auth.store";
+import type { RootState } from "@/stores/store";
 import { CategorySelect } from "./CategorySelect";
 
 export default function AddNoteDialog() {
@@ -58,12 +58,11 @@ export default function AddNoteDialog() {
 
 function AddDialog() {
 	const { t } = useTranslation();
-	const { token } = useAuthStore();
+	const { token } = useSelector((state: RootState) => state.authorization);
 	function trans(direction: string) {
 		const text = t(`Header.addNoteDialog.${direction}`);
 		return text;
 	}
-	const navigate = useNavigate();
 	const {
 		title,
 		category,

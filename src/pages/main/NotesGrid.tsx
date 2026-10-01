@@ -21,9 +21,10 @@ import { useFilterNotes } from "@/hooks/useFilterNotes.hook";
 import i18n from "@/i18n";
 import { Languages, SORT } from "@/lib/constants";
 import type { AvailableLang, NoteType } from "@/lib/type";
-import { useAuthStore } from "@/stores/auth.store";
 import { useNotesStore } from "@/stores/notes.store";
 import NoteCard from "./NoteCard";
+import { useSelector } from 'react-redux';
+import type { RootState } from '@/stores/store';
 
 export default function NotesSection({ children }: { children: ReactNode }) {
 	return <section className="space-y-5 px-2 py-4 sm:px-4">{children}</section>;
@@ -102,7 +103,7 @@ export function NoNotesFound() {
 
 export function NotesGrid() {
 	const [notes, setNotes] = useState<NoteType[]>([]);
-	const { token } = useAuthStore();
+	const { token } = useSelector((state: RootState) => state.authorization);
 
 	useEffect(() => {
 		const run = async () => {

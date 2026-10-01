@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -25,7 +26,7 @@ import {
 import { useLang } from "@/hooks/hooks";
 import { Languages } from "@/lib/constants";
 import type { NoteType } from "@/lib/type";
-import { useAuthStore } from "@/stores/auth.store";
+import type { RootState } from "@/stores/store";
 
 export default function NoteCard({ note }: { note: NoteType }) {
 	const { t } = useTranslation();
@@ -35,7 +36,7 @@ export default function NoteCard({ note }: { note: NoteType }) {
 	// toggleIsDeleteNotePortalOpen(true);
 	const [deleteNote, setDeleteNote] = useState(false);
 	const [togglePin, setTogglePin] = useState(false);
-	const { token } = useAuthStore();
+	const { token } = useSelector((state: RootState) => state.authorization);
 
 	useEffect(() => {
 		if (!deleteNote) return;

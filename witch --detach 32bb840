@@ -1,0 +1,139 @@
+[33mcommit 916f8ed5e24354e4ecaf754501fdb012810dd3b7[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m
+Merge: 6061aaf 32bb840
+Author: youssef <ya53114808@gmail.com>
+Date:   Mon Sep 14 01:29:23 2026 +0300
+
+    Merge remote-tracking branch 'origin/main'
+    a bug in two different git histories ( locally and on github )
+
+[33mcommit 6061aafa099f01c3fa57314437780f90491e4f49[m
+Author: youssef <ya53114808@gmail.com>
+Date:   Mon Sep 14 01:16:46 2026 +0300
+
+    connecting with rest api
+
+[33mcommit 32bb840a94f575217e083811a46243f612927db8[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: youssef <ya53114808@gmail.com>
+Date:   Wed Sep 9 03:22:52 2026 +0300
+
+    final
+
+[33mcommit 5f7d8c91b39429df71a0e4098ff2eb81bff88ca9[m
+Author: youssef <ya53114808@gmail.com>
+Date:   Wed Sep 9 03:01:11 2026 +0300
+
+    changing project's name
+
+[33mcommit 494d5b79d97f3fafe35ff8e499d98057573df576[m
+Author: youssef <ya53114808@gmail.com>
+Date:   Wed Sep 9 03:00:34 2026 +0300
+
+    changing project's name
+
+[33mcommit 1b8221e4ee960ea4466e45c8f7e281f12b2b2dd1[m
+Author: youssef <ya53114808@gmail.com>
+Date:   Mon Sep 7 20:53:48 2026 +0300
+
+    fixing error
+
+[33mcommit a4f0dfc3b52d5347b67bf841a5ef4308c399266c[m
+Author: youssef <ya53114808@gmail.com>
+Date:   Mon Sep 7 20:53:09 2026 +0300
+
+    fixing error
+
+[33mcommit 597918da0d22a95a5adfe71ca948bc1811d070cc[m
+Author: youssef <ya53114808@gmail.com>
+Date:   Mon Sep 7 15:02:45 2026 +0300
+
+    adding lang to localstorage
+
+[33mcommit 0bc704da1b013df111695dd3ec860e260357b7f8[m
+Author: youssef <ya53114808@gmail.com>
+Date:   Fri Aug 21 19:59:30 2026 +0300
+
+    fix untitled or uncontent note bug and rewrite the autosaving proccess from scratch
+
+[33mcommit 7f35e73ec851570b3359de0e28262f5f06b15e2a[m
+Author: youssef <ya53114808@gmail.com>
+Date:   Fri Aug 14 02:11:56 2026 +0300
+
+    fix issue
+
+[33mcommit 0c9d3e2fbdc6915ae81bdcba5ee5ae85fa46fcd7[m
+Author: youssef <ya53114808@gmail.com>
+Date:   Fri Aug 14 02:10:40 2026 +0300
+
+    direct the note after adding it
+
+[33mcommit 77aeb46bf4f760c9475a6d36727df3838ef58d6b[m
+Author: youssef <ya53114808@gmail.com>
+Date:   Mon Aug 10 16:07:03 2026 +0300
+
+    adding a costum popover
+
+[33mcommit 57b005c1cb30639908af36ce46d1ce9abad794da[m
+Author: youssef <ya53114808@gmail.com>
+Date:   Mon Aug 10 13:56:56 2026 +0300
+
+    add Sort Options
+
+[33mcommit c19d968e064d1e439a1ef3b71228210367253a53[m
+Author: youssef <ya53114808@gmail.com>
+Date:   Sun Aug 9 18:08:09 2026 +0300
+
+    enhance light mode
+
+[33mcommit 69daada499bbb665da85d51b96661ca464ba3bbb[m
+Author: youssef <ya53114808@gmail.com>
+Date:   Sun Aug 9 18:01:22 2026 +0300
+
+    clean some code
+
+[33mcommit eed0a07ebf6d0104b4fa3b22fda84b2664eac366[m
+Author: youssef <ya53114808@gmail.com>
+Date:   Sun Aug 9 16:40:50 2026 +0300
+
+    add theme toggle button
+
+[33mcommit 71b65d13b0cafe94838f7be20ac4f71e297f6420[m
+Author: youssef <ya53114808@gmail.com>
+Date:   Sun Aug 9 02:37:46 2026 +0300
+
+    add keyboard shortcuts
+
+[33mcommit c642e63f4d6489c5a250d614e34c284d846cfb58[m
+Author: youssef <ya53114808@gmail.com>
+Date:   Thu Aug 6 22:39:54 2026 +0300
+
+    adding color pallet
+
+[33mcommit d15f9600a1a4367d1ccd9feea5fbf1ddb51742be[m
+Author: youssef <ya53114808@gmail.com>
+Date:   Tue Aug 4 02:55:30 2026 +0300
+
+    adding color pallete
+
+[33mcommit b499058e58ca515469d8d1298bb6127c6dced96f[m
+Author: youssef <ya53114808@gmail.com>
+Date:   Tue Aug 4 02:54:46 2026 +0300
+
+    fixing mobile sidebar (using ai)
+
+[33mcommit 0f57bef6785e39903dfaecde09907fa5615a43b1[m
+Author: youssef <ya53114808@gmail.com>
+Date:   Sun Aug 2 19:03:02 2026 +0300
+
+    adding versions
+
+[33mcommit 17ec2a964e370696d727531f9911e4dc91ee03f7[m
+Author: youssef <ya53114808@gmail.com>
+Date:   Sat Aug 1 18:42:37 2026 +0300
+
+    fix saving notepage (using ai only)
+
+[33mcommit 5a157f696e3895fb9d3d5301dd7de1a88cdba8c7[m
+Author: youssef <ya53114808@gmail.com>
+Date:   Sat Aug 1 12:08:54 2026 +0300
+
+    fix issue (undefined)

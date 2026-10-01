@@ -2,7 +2,6 @@ import { useTranslation } from "react-i18next";
 import LangToggle from "../main/LangToggle";
 import { AuthBrandPanel } from "./components/AuthBrandPanel";
 import { AuthLayout } from "./components/AuthLayout";
-import { LoginForm } from "./components/LoginForm";
 import NavigationButtons from "./components/NavigationButton";
 
 export default function LoginPage() {
@@ -21,7 +20,7 @@ export default function LoginPage() {
 
 					<WelcomeStatment />
 
-					<LoginForm />
+					{/* <LoginForm /> */}
 				</div>
 			</section>
 		</AuthLayout>

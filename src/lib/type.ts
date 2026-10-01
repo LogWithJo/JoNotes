@@ -1,5 +1,10 @@
 import type { Languages, SORT } from "./constants";
 
+export interface AuthFields {
+	email: string;
+	password: string;
+}
+
 export interface NoteType {
 	category: string;
 	content: string;

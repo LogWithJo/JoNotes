@@ -1,6 +1,7 @@
 import { Check, Loader2, Save } from "lucide-react";
 import { useHotkeys } from "react-hotkeys-hook";
 import { useTranslation } from "react-i18next";
+import { useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -12,8 +13,8 @@ import {
 } from "@/components/ui/tooltip";
 import { Commands } from "@/lib/constants";
 import { getCommands, getHotKey } from "@/lib/utils";
-import { useAuthStore } from "@/stores/auth.store";
 import { useNotePage } from "@/stores/notePage.store";
+import type { RootState } from "@/stores/store";
 
 export default function NoteEditorHeader() {
 	const { t } = useTranslation();
@@ -58,19 +59,22 @@ function SaveButton() {
 	const { title, content } = useNotePage();
 	const { isSaving, reset, setLoadingPage } = useNotePage();
 	const { id } = useParams();
-	const { token } = useAuthStore();
+	const { token } = useSelector((state: RootState) => state.authorization);
 
 	function save() {
 		setLoadingPage(true);
 		const run = async () => {
-			const req = await fetch(`https://jonotes-production.up.railway.app/notes/${id}`, {
-				method: "PATCH",
-				headers: {
-					"Content-Type": "application/json",
-					Authorization: `Bearer ${token}`,
+			const req = await fetch(
+				`https://jonotes-production.up.railway.app/notes/${id}`,
+				{
+					method: "PATCH",
+					headers: {
+						"Content-Type": "application/json",
+						Authorization: `Bearer ${token}`,
+					},
+					body: JSON.stringify({ title, content }),
 				},
-				body: JSON.stringify({ title, content }),
-			});
+			);
 
 			const res = await req.json();
 

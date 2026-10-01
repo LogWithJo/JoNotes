@@ -1,8 +1,11 @@
 import { StickyNoteIcon } from "lucide-react";
-import { useLoginStore } from "@/stores/Login.store";
+import { useSelector } from "react-redux";
+import type { RootState } from "@/stores/store";
 
 export default function ErorrMsg() {
-	const { errorMsg, showError } = useLoginStore();
+	const { errorMsg, showError } = useSelector(
+		(state: RootState) => state.notes,
+	);
 
 	if (!showError || !errorMsg) {
 		return null;

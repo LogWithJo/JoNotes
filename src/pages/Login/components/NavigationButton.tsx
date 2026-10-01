@@ -1,5 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { State, useLoginStore } from "@/stores/Login.store";
+import { useDispatch, useSelector } from "react-redux";
+import { State, setState } from "@/stores/notePage.slice";
+import type { RootState } from "@/stores/store";
 
 function NavigationButtons() {
 	return (
@@ -15,14 +17,14 @@ export default NavigationButtons;
 
 function NavButton({ newState }: { newState: State }) {
 	const { t } = useTranslation();
-	const { state, setState } = useLoginStore();
-
+	const { state } = useSelector((state: RootState) => state.notes);
+	const dispatch = useDispatch();
 	return (
 		<button
 			type="button"
 			disabled={state === State[newState]}
 			onClick={() => {
-				setState(State[newState]);
+				dispatch(setState(State[newState]));
 			}}
 			className={`flex-1 rounded-full px-4 py-2.5 text-sm font-semibold transition (${state === State[newState] ? "hover:text-[var(--foreground)] bg-card shadow-sm" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"})]`}
 		>

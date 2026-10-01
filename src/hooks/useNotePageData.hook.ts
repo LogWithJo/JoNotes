@@ -1,11 +1,12 @@
 import { useEffect } from "react";
-import { useAuthStore } from "@/stores/auth.store";
+import { useSelector } from "react-redux";
 import { useNotePage } from "@/stores/notePage.store";
 import { useNotesStore } from "@/stores/notes.store";
+import type { RootState } from "@/stores/store";
 
 export function useNotePageData(id: number) {
 	const { editNote } = useNotesStore();
-	const { token } = useAuthStore();
+	const { token } = useSelector((state: RootState) => state.authorization);
 	const { loadNote, title, content, setIsSaving } = useNotePage();
 
 	// render the note at the page start only
@@ -23,9 +24,9 @@ export function useNotePageData(id: number) {
 
 			const res = await req.json();
 
-			if (!req.ok) return
+			if (!req.ok) return;
 
-			console.log(res)
+			console.log(res);
 			loadNote(res);
 		};
 

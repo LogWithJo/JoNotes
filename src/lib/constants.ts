@@ -1,5 +1,6 @@
 import type {  NoteType } from "./type";
 
+export const FETCH_URL = "https://jonotes-production.up.railway.app/"
 export const COMMAND = "⌘";
 export const SELECT_ALL_NOTES = "all";
 export const Languages = ['ar', 'en'] as const
@@ -32,7 +33,7 @@ export const sortFunctions = {
 	maxLength: (a: NoteType, b: NoteType) => b.content.length - a.content.length,
 	minLength: (a: NoteType, b: NoteType) => a.content.length - b.content.length,
 	newest: (a: NoteType, b: NoteType) =>
-		Number(new Date(b.date)) - Number(new Date(a.date)),
+		Number(new Date(b.createdAt)) - Number(new Date(a.createdAt)),
 	oldest: (a: NoteType, b: NoteType) =>
-		Number(new Date(a.date)) - Number(new Date(b.date)),
+		Number(new Date(a.createdAt)) - Number(new Date(b.createdAt)),
 };

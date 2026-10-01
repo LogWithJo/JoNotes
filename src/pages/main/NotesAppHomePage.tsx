@@ -1,6 +1,8 @@
 import { Separator } from "@base-ui/react";
+// import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+// import { useSelector } from "react-redux";
+// import { useNavigate } from "react-router-dom";
 import NotifactionPortal from "@/components/NotifactionPortal";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import {
@@ -12,7 +14,7 @@ import {
 import { useFilterNotes } from "@/hooks/useFilterNotes.hook";
 import { Commands } from "@/lib/constants";
 import { getCommands } from "@/lib/utils";
-import { useAuthStore } from "@/stores/auth.store";
+// import type { RootState } from "@/stores/store";
 import AddNoteDialog from "./AddNoteDialog";
 import LangToggle from "./LangToggle";
 import NotesSection, {
@@ -25,15 +27,16 @@ import SearchBar from "./SearchBar";
 import ThemeToggle from "./ThemeToggle";
 
 export default function NotesHomePage() {
-	const { token } = useAuthStore();
+	// const { isAuthenticated } = useSelector((state: RootState) => state.authorization);
 	const { notes } = useFilterNotes();
-	const navigate = useNavigate();
+	// const navigate = useNavigate();
 
-	if (!token) {
-		navigate("/login");
-		return;
-	}
-
+	// // biome-ignore lint/correctness/useExhaustiveDependencies: <>
+	// 	useEffect(() => {
+	// 	if (!isAuthenticated) {
+	// 		navigate("/login");
+	// 	}
+	// }, []);
 	return (
 		<main>
 			<NotesHeader>

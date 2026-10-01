@@ -10,6 +10,7 @@ import {
 	SelectValue,
 } from "@/components/ui/select";
 import { useLang } from "@/hooks/hooks";
+import {} from "@/lib/constants"
 
 function SettingsPageMain() {
 	const { lang, toggleLang } = useLang();
@@ -20,7 +21,7 @@ function SettingsPageMain() {
 				value={lang}
 				onValueChange={toggleLang}
 				selectItems={[
-					{ value: "arabic", icon: <LucideLanguages /> },
+					{ value: "english", icon: <LucideLanguages /> },
 					{ value: "dark", icon: <Languages /> },
 				]}
 			/>

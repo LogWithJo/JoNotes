@@ -22,4 +22,4 @@
 
 1. Email input field
 2. Password input field
-3. continue with google or github
+3. continue with google or githubW

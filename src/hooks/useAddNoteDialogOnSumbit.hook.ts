@@ -1,8 +1,7 @@
-import i18n from "@/i18n";
+import { type FormEvent, useMemo } from "react";
+import { useNavigate } from "react-router-dom";
 import { useAddNoteDialogStore } from "@/stores/addNoteDialog.store";
 import { useNotesStore } from "@/stores/notes.store";
-import { useMemo, type FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
 
 export function useAddNoteDialogOnSubmit() {
 	const { notes, createNewNote } = useNotesStore();
@@ -41,16 +40,21 @@ export function useAddNoteDialogOnSubmit() {
 
 	function handleSubmit(e: FormEvent) {
 		e.preventDefault();
-		const id = Date.now()
+		const id = Date.now();
 		if (!validate()) return;
 
-		createNewNote(titleTrimmed.toLowerCase(), categoryTrimmed.toLowerCase(), "", id);
+		createNewNote(
+			titleTrimmed.toLowerCase(),
+			categoryTrimmed.toLowerCase(),
+			"",
+			id,
+		);
 
 		setTitle("");
 		setCategory("");
 		toggleIsOpen(false);
 		setTitleError(null);
-		navigate(`/note/${i18n.language}/${id}`);
+		navigate(`/note/${id}`);
 	}
 	return {
 		handleSubmit,

@@ -1,6 +1,7 @@
 # TODO
 
 ## Fixes
+
 - [x] - Add a confirmation (AlertDialog from shadcn works well here) before permanent delete.
 - [x] - Turn the category Input into a Select/combobox populated from existing categories (plus an "add new" option) to prevent fragmentation.
 - [x] - Add autosave (debounced write on change) or at least a dirty-state check with a confirm-on-navigate for NotePage.
@@ -9,10 +10,12 @@
 - [ ] - Add basic tests around the store logic (create/edit/delete/restore) since that's the part most likely to regress silently.no
 
 ## Bugs
+
 - [x] - fix uncategriezed bug
 - [x] - fix untitled or uncontent note bug
 
 ## Enhancements
+
 - [x] - Undo toast after delete ("Note deleted — Undo") instead of relying solely on the trash/restore flow.
 - [x] - Pin/favorite notes.
 - [x] - Word/character count in the editor.
@@ -30,10 +33,12 @@
 - [ ] - TypeScript & React enhancements
 
 ## Backend
+
 - [x] - Backend
-- [ ] - register and login page 
+- [ ] - register and login page
 - [ ] - api file handling
 
 ## Docs
+
 - [x] - Update README.md to match the actual React/Vite/Zustand project scope.
 - [x] - Fix README preview image links.

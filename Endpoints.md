@@ -55,8 +55,7 @@ Auth required: Yes
 Response (200): the updated NoteType
 Errors: 401, 403, 404, and a specific 400/409 if the user already has 3 pinned notes
 
-
----- 
+---
 
 Set up this Neon project in the current working directory.
 

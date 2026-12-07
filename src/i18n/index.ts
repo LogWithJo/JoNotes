@@ -5,24 +5,24 @@ import arCommon from "./ar/common.json";
 import enCommon from "./en/common.json";
 
 i18n
-	.use(LanguageDedector)
-	.use(initReactI18next)
-	.init({
-		fallbackLng: "eng",
+  .use(LanguageDedector)
+  .use(initReactI18next)
+  .init({
+    fallbackLng: "eng",
 
-		resources: {
-			en: {
-				common: enCommon,
-			},
-			ar: {
-				common: arCommon,
-			},
-		},
-		ns: ["common"],
-		defaultNS: "common",
-		interpolation: {
-			escapeValue: false,
-		},
-	});
+    resources: {
+      en: {
+        common: enCommon,
+      },
+      ar: {
+        common: arCommon,
+      },
+    },
+    ns: ["common"],
+    defaultNS: "common",
+    interpolation: {
+      escapeValue: false,
+    },
+  });
 
 export default i18n;

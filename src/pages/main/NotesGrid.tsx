@@ -1,6 +1,3 @@
-import { FileTextIcon, SearchXIcon } from "lucide-react";
-import type { ReactNode } from "react";
-import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -21,7 +18,11 @@ import { useFilterNotes } from "@/hooks/useFilterNotes.hook";
 import i18n from "@/i18n";
 import { Languages, SORT } from "@/lib/constants";
 import type { AvailableLang } from "@/lib/type";
+import { useGetNotesuseQuery } from "@/queries/queries";
 import { useNotesStore } from "@/stores/notes.store";
+import { FileTextIcon, SearchXIcon } from "lucide-react";
+import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import NoteCard from "./NoteCard";
 
 export default function NotesSection({ children }: { children: ReactNode }) {
@@ -100,10 +101,10 @@ export function NoNotesFound() {
 }
 
 export function NotesGrid() {
-	const { notes } = useFilterNotes();
+	const { data: notes } = useGetNotesuseQuery();
 	return (
 		<div className="grid grid-cols-2 p-4 gap-4 lg:grid-cols-3 xl:gap-5">
-			{notes.map((note) => (
+			{notes?.map((note) => (
 				<NoteCard key={note.id} note={note} />
 			))}
 		</div>

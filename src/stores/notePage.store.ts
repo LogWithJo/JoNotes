@@ -1,6 +1,22 @@
+/** biome-ignore-all assist/source/organizeImports: <explanation> */
+import type { NoteType } from "@/lib/type";
 import { create } from "zustand";
 import { devtools, persist } from "zustand/middleware";
-import type { TNotePage } from "@/lib/type";
+export interface TNotePage {
+	showLoadingPage: boolean;
+	title: string;
+	content: string;
+	isSaving: boolean;
+	category: string
+
+	setTitle: (title: string) => void;
+	setLoadingPage: (toggle: boolean) => void;
+	setContent: (content: string) => void;
+	setIsSaving: (isSaving: boolean) => void;
+
+	loadNote: (note: NoteType) => void;
+	reset: () => void;
+}
 
 export const useNotePage = create<TNotePage>()(
 	devtools(
@@ -8,6 +24,7 @@ export const useNotePage = create<TNotePage>()(
 			(set) => ({
 				showLoadingPage: false,
 				title: "",
+				category: "",
 				content: "",
 				isSaving: false,
 
@@ -23,13 +40,13 @@ export const useNotePage = create<TNotePage>()(
 					};
 				},
 				setContent: (content) => set({ content }),
-
 				setIsSaving: (isSaving) => set({ isSaving }),
 
 				loadNote: (note) =>
 					set({
 						title: note.title,
 						content: note.content,
+						category: note.category,
 						isSaving: false,
 					}),
 
@@ -37,6 +54,7 @@ export const useNotePage = create<TNotePage>()(
 					set({
 						title: "",
 						content: "",
+						category: "",
 						isSaving: false,
 					}),
 			}),

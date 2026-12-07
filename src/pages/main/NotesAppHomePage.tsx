@@ -1,5 +1,4 @@
-import { Separator } from "@base-ui/react";
-import { useTranslation } from "react-i18next";
+/** biome-ignore-all assist/source/organizeImports: <explanation> */
 import NotifactionPortal from "@/components/NotifactionPortal";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import {
@@ -8,9 +7,10 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { useFilterNotes } from "@/hooks/useFilterNotes.hook";
 import { Commands } from "@/lib/constants";
 import { getCommands } from "@/lib/utils";
+import { Separator } from "@base-ui/react";
+import { useTranslation } from "react-i18next";
 import AddNoteDialog from "./AddNoteDialog";
 import LangToggle from "./LangToggle";
 import NotesSection, {
@@ -21,9 +21,10 @@ import NotesSection, {
 import { NotesHeader } from "./NotesHeader";
 import SearchBar from "./SearchBar";
 import ThemeToggle from "./ThemeToggle";
+import { useGetNotesuseQuery } from '@/queries/queries';
 
 export default function NotesHomePage() {
-	const { notes } = useFilterNotes();
+	const { data: notes } = useGetNotesuseQuery();
 	return (
 		<main>
 			<NotesHeader>
@@ -39,7 +40,7 @@ export default function NotesHomePage() {
 			<NotesSection>
 				<NotesResultsHeader />
 				<Separator />
-				{notes.length === 0 ? <NoNotesFound /> : <NotesGrid />}
+				{notes?.length === 0 ? <NoNotesFound /> : <NotesGrid />}
 			</NotesSection>
 			<NotifactionPortal />
 		</main>

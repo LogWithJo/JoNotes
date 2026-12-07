@@ -1,67 +1,66 @@
 import { Languages, LucideLanguages } from "lucide-react";
 import type { ReactElement } from "react";
 import {
-	Select,
-	SelectContent,
-	SelectGroup,
-	SelectItem,
-	SelectLabel,
-	SelectTrigger,
-	SelectValue,
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
 } from "@/components/ui/select";
 import { useLang } from "@/hooks/hooks";
-import {} from "@/lib/constants"
+import {} from "@/lib/constants";
 
 function SettingsPageMain() {
-	const { lang, toggleLang } = useLang();
-	return (
-		<div className="w-5xl mx-auto flex flex-col">
-			<DraggableItem
-				label={"Language"}
-				value={lang}
-				onValueChange={toggleLang}
-				selectItems={[
-					{ value: "english", icon: <LucideLanguages /> },
-					{ value: "dark", icon: <Languages /> },
-				]}
-			/>
-		</div>
-	);
+  const { lang, toggleLang } = useLang();
+  return (
+    <div className="w-5xl mx-auto flex flex-col">
+      <DraggableItem
+        label={"Language"}
+        value={lang}
+        onValueChange={toggleLang}
+        selectItems={[
+          { value: "english", icon: <LucideLanguages /> },
+          { value: "dark", icon: <Languages /> },
+        ]}
+      />
+    </div>
+  );
 }
 
 export default SettingsPageMain;
 
 interface Props {
-	label: string;
-	value: string;
-	onValueChange: () => void;
-	selectItems: {
-		value: string;
-		icon: ReactElement<any, any>
-		;
-	}[];
+  label: string;
+  value: string;
+  onValueChange: () => void;
+  selectItems: {
+    value: string;
+    icon: ReactElement<any, any>;
+  }[];
 }
 
 function DraggableItem({ label, value, onValueChange, selectItems }: Props) {
-	return (
-		<div className="flex w-full justify-between items-center">
-			<div>{label}</div>
-			<Select value={value} onValueChange={onValueChange}>
-				<SelectTrigger>
-					<SelectValue />
-				</SelectTrigger>
-				<SelectContent>
-					<SelectGroup>
-						<SelectLabel>{label}</SelectLabel>
-						{selectItems.map((item) => (
-							<SelectItem value={item.value} key={item.value}>
-								{item.icon && <div>{item.icon}</div>}
-								{item.value}
-							</SelectItem>
-						))}
-					</SelectGroup>
-				</SelectContent>
-			</Select>
-		</div>
-	);
+  return (
+    <div className="flex w-full justify-between items-center">
+      <div>{label}</div>
+      <Select value={value} onValueChange={onValueChange}>
+        <SelectTrigger>
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectGroup>
+            <SelectLabel>{label}</SelectLabel>
+            {selectItems.map((item) => (
+              <SelectItem value={item.value} key={item.value}>
+                {item.icon && <div>{item.icon}</div>}
+                {item.value}
+              </SelectItem>
+            ))}
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+    </div>
+  );
 }

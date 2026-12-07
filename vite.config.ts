@@ -5,16 +5,16 @@ import { defineConfig } from "vite";
 
 // https://vite.dev/config/
 export default defineConfig({
-	plugins: [react(), tailwindcss()],
-	resolve: {
-		alias: {
-			"@": path.resolve(__dirname, "./src"),
-		},
-	},
-	server: {
-		host: true,
-		strictPort: true,
-		port: 1999,
-	},
-	base: "/JoNotes",
+  plugins: [react(), tailwindcss()],
+  resolve: {
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+    },
+  },
+  server: {
+    host: true,
+    strictPort: true,
+    port: 1999,
+  },
+  base: "/JoNotes",
 });

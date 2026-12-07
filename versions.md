@@ -5,6 +5,7 @@
 ---
 
 ## v0.6.2 — Bug Fixes
+
 **Date:** 2026-08-01 · **Commit:** `5a157f6` (`fix issue (undefined)`)
 
 - 🐛 Fixed the **undefined issue** in the note editor flow (`AddNoteDialog`, `LangToggle`, `NotesGrid`)
@@ -13,6 +14,7 @@
 ---
 
 ## v0.6.1 — SEO / Google Insights
+
 **Date:** 2026-08-01 · **Commit:** `3b1f970` (`enhancing for google insights`)
 
 - 🚀 Added **SEO meta tags** to `index.html` for better search-engine visibility
@@ -22,6 +24,7 @@
 ---
 
 ## v0.6.0 — Full Arabic & English (i18n) Support
+
 **Date:** 2026-08-01 · **Commit:** `bdd03a0` (`add lang change`)
 
 - 🌐 **Full internationalization** with `i18next` + `react-i18next`
@@ -35,6 +38,7 @@
 ---
 
 ## v0.5.0 — Pin / Favorite Notes
+
 **Date:** 2026-07-28 · **Commit:** `94ed9c9` (`add Pin`)
 
 - 📌 **Pin up to 3 notes** — a max-pin guard shows a toast ("only 3") when exceeded
@@ -45,6 +49,7 @@
 ---
 
 ## v0.4.0 — React Router + Undo Toast
+
 **Date:** 2026-07-26 → 2026-07-27 · **Commits:** `23a3b9e` (`add react-router`), `30a1c40` (`add undo toast feature`)
 
 - 🧭 **React Router navigation** — sidebar links fully routed (`/notes/:lang/:category`, note detail at `/notes/:id`)
@@ -55,6 +60,7 @@
 ---
 
 ## v0.3.0 — Auto-Save & Note Editor Polish
+
 **Date:** 2026-07-24 · **Commit:** `c37ef05` (`v-4`)
 
 - 💾 **Auto-save with debounce** — notes are automatically saved **3 seconds** after the last keystroke
@@ -69,6 +75,7 @@
 ---
 
 ## v0.2.0 — Categories & Confirmation Dialogs
+
 **Date:** 2026-07-20 · **Commits:** `da8f6b6` / `bda2411` / `381efa4` (`-v3`)
 
 - 🎯 **Category Select** — category input replaced with a **combobox** populated from existing categories (prevents fragmentation)
@@ -81,6 +88,7 @@
 ---
 
 ## v0.1.0 — Initial Release
+
 **Date:** 2026-07-06 → 2026-07-15 · **Commits:** `35b956b` (`feat: initial commit`) → `4401721` (`final commit`)
 
 - ✍️ **Create notes** with a title and optional category
@@ -96,16 +104,15 @@
 
 ## 🧠 Summary
 
-| Version | Focus | Status |
-|---|---|---|
-| v0.1.0 | Initial release | ✅ |
-| v0.2.0 | Categories & confirmation dialogs | ✅ |
-| v0.3.0 | Auto-save & editor polish | ✅ |
-| v0.4.0 | React Router & undo toast | ✅ |
-| v0.5.0 | Pin / favorite notes | ✅ |
-| v0.6.0 | Arabic & English (i18n + RTL) | ✅ |
-| v0.6.1 | SEO / Google Insights | ✅ |
-| v0.6.2 | Bug fixes | ✅ |
+| Version | Focus                             | Status |
+| ------- | --------------------------------- | ------ |
+| v0.1.0  | Initial release                   | ✅     |
+| v0.2.0  | Categories & confirmation dialogs | ✅     |
+| v0.3.0  | Auto-save & editor polish         | ✅     |
+| v0.4.0  | React Router & undo toast         | ✅     |
+| v0.5.0  | Pin / favorite notes              | ✅     |
+| v0.6.0  | Arabic & English (i18n + RTL)     | ✅     |
+| v0.6.1  | SEO / Google Insights             | ✅     |
+| v0.6.2  | Bug fixes                         | ✅     |
 
 See [`README.md`](./README.md) and [`TODO.md`](./TODO.md) for the full roadmap and upcoming features.
-

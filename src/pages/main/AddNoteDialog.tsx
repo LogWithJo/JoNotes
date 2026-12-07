@@ -1,6 +1,4 @@
-import { ArrowLeft, PlusIcon } from "lucide-react";
-import { useHotkeys } from "react-hotkeys-hook";
-import { useTranslation } from "react-i18next";
+/** biome-ignore-all assist/source/organizeImports: <explanation> */
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
@@ -20,18 +18,41 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import {
+	Select,
+	SelectContent,
+	SelectGroup,
+	SelectItem,
+	SelectLabel,
+	SelectTrigger,
+	SelectValue,
+} from "@/components/ui/select";
+import {
 	Tooltip,
 	TooltipContent,
 	TooltipProvider,
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { useLang } from "@/hooks/hooks";
-import { useAddCategoryFieldData } from "@/hooks/useAddCategoryFieldData.hook";
-import { useAddNoteDialogOnSubmit } from "@/hooks/useAddNoteDialogOnSumbit.hook";
 import { Commands, Languages } from "@/lib/constants";
+import type { NoteType } from "@/lib/type";
 import { getCommands, getHotKey } from "@/lib/utils";
+import { useCreateNoteuseQuery } from "@/queries/queries";
 import { useAddNoteDialogStore } from "@/stores/addNoteDialog.store";
-import { CategorySelect } from "./CategorySelect";
+import { ArrowLeft, Loader2, PlusIcon } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
+import { useHotkeys } from "react-hotkeys-hook";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
+
+export function InlineLoadingOverlay({ isPending }: { isPending: boolean }) {
+	if (!isPending) return null;
+
+	return (
+		<div className="fixed inset-0 z-[70] flex items-center justify-center bg-background/70 backdrop-blur-[2px]">
+			<Loader2 className="size-10 animate-spin text-primary sm:size-12" />
+		</div>
+	);
+}
 
 export default function AddNoteDialog() {
 	const { t } = useTranslation();
@@ -60,29 +81,41 @@ function AddDialog() {
 		const text = t(`Header.addNoteDialog.${direction}`);
 		return text;
 	}
-	const {
-		titleError,
-		isOpen,
-		title,
-		setTitle,
-		toggleIsOpen,
-		isAddCategoryOpen,
-	} = useAddNoteDialogStore();
-	const { handleSubmit } = useAddNoteDialogOnSubmit();
+	const [title, setTitle] = useState<NoteType["title"]>("");
+	const [isDialogOpen, setIsDialogOpen] = useState(false);
+	const { mutate, isError, isPending } = useCreateNoteuseQuery();
+	const { category, isAddCategoryOpen } = useAddNoteDialogStore();
+	const navigate = useNavigate();
 	const { lang } = useLang();
+
+	function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+		e.preventDefault();
+		if (!title || !category) {
+			throw new Error("Error");
+		}
+		mutate(
+			{ title, category },
+			{
+				onSuccess: (responseData) => {
+					navigate(`/note/${responseData.id}`);
+				},
+			},
+		);
+	}
 
 	useHotkeys(getHotKey(Commands.NEWNOTE_COMMAND), (e) => {
 		e.preventDefault();
-		toggleIsOpen(true);
+		setIsDialogOpen(true);
 	});
 
 	return (
 		<Dialog
-			open={isOpen}
+			open={isDialogOpen}
 			onOpenChange={(e) => {
-				toggleIsOpen(e);
+				setIsDialogOpen(e);
 			}}
 		>
+			<InlineLoadingOverlay isPending={isPending} />
 			<DialogTrigger asChild>
 				<Button>
 					<PlusIcon className="size-4" />
@@ -115,9 +148,9 @@ function AddDialog() {
 									placeholder={trans("titleInput.placeholder")}
 									value={title}
 									onChange={(e) => setTitle(e.target.value)}
-									aria-invalid={!!titleError}
+									aria-invalid={isError}
 								/>
-								{titleError && (
+								{isError && (
 									<FieldError>{trans("titleInput.required")}</FieldError>
 								)}
 							</Field>
@@ -145,7 +178,7 @@ function AddDialog() {
 }
 
 function CategorySelectField() {
-	const { setIsAddCategoryOpen: onClick } = useAddNoteDialogStore();
+	const { setIsAddCategoryOpen } = useAddNoteDialogStore();
 	return (
 		<div className="flex gap-4 justify-around items-center">
 			<CategorySelect />
@@ -153,7 +186,7 @@ function CategorySelectField() {
 				variant="secondary"
 				className="cursor-pointer"
 				onClick={() => {
-					onClick(true);
+					setIsAddCategoryOpen(true);
 				}}
 			>
 				<PlusIcon />
@@ -163,9 +196,26 @@ function CategorySelectField() {
 }
 
 function AddCategoryInputField() {
+	const { category, setCategory, setIsAddCategoryOpen, addCategory } =
+		useAddNoteDialogStore();
 	const { t } = useTranslation();
-	const { error, handleClick, close, handleInputChange, category } =
-		useAddCategoryFieldData();
+	const [error, setError] = useState(false);
+	function close() {
+		setIsAddCategoryOpen(false);
+		setCategory("");
+	}
+	function handleClick() {
+		if (category.length === 0) {
+			setError(true);
+			return false;
+		}
+		addCategory(category.toLocaleLowerCase());
+		setIsAddCategoryOpen(false);
+	}
+	function handleInputChange(e: React.ChangeEvent<HTMLInputElement>) {
+		setError(false);
+		setCategory(e.target.value);
+	}
 	return (
 		<div className="flex  justify-around items-center gap-3">
 			<Button
@@ -185,5 +235,48 @@ function AddCategoryInputField() {
 				{t("Header.addNoteDialog.categoryInput.button")}
 			</Button>
 		</div>
+	);
+}
+
+export function CategorySelect() {
+	const { categoriesList, setCategory, isAddCategoryOpen, category } =
+		useAddNoteDialogStore();
+	const categoryItems: { label: ReactNode; value: string }[] =
+		categoriesList.map((category) => ({
+			label: <div>{category}</div>,
+			value: category,
+		}));
+	const lastCategory = categoriesList.at(-1);
+	useEffect(() => {
+		if (!category && lastCategory) {
+			setCategory(lastCategory);
+		}
+	}, [category, lastCategory, setCategory]);
+	return (
+		<Select
+			value={category}
+			onValueChange={(value) => {
+				if (typeof value !== "string") return;
+				setCategory(
+					isAddCategoryOpen ? categoriesList[categoriesList.length - 1] : value,
+				);
+			}}
+		>
+			<SelectTrigger className="w-full">
+				<SelectValue />
+			</SelectTrigger>
+			<SelectContent>
+				<SelectGroup>
+					<SelectLabel>
+						{categoryItems.length > 0 ? "Categories" : "No Categories Found"}
+					</SelectLabel>
+					{categoryItems.map((item) => (
+						<SelectItem key={item.value} value={item.value}>
+							{item.label}
+						</SelectItem>
+					))}
+				</SelectGroup>
+			</SelectContent>
+		</Select>
 	);
 }
